@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Harmony with Nature | Environmental Awareness</title>
+    <!-- Google Fonts & simple reset for clean typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f4f8f4;
+            font-family: 'Inter', sans-serif;
+            color: #1c2e1f;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* nature-inspired gradient & container */
+        .wrapper {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: #ffffff;
+            box-shadow: 0 25px 45px -12px rgba(0, 32, 0, 0.2);
+            overflow-x: hidden;
+        }
+
+        /* header with leaf accent */
+        .hero {
+            background: linear-gradient(135deg, #e9f5e6 0%, #cbe5cd 100%);
+            padding: 3rem 2rem 4rem 2rem;
+            text-align: center;
+            border-bottom: 6px solid #2c7a4a;
+            position: relative;
+        }
+
+        .hero::before {
+            content: "🌱";
+            font-size: 5rem;
+            position: absolute;
+            left: 5%;
+            top: 20%;
+            opacity: 0.2;
+            pointer-events: none;
+            transform: rotate(-15deg);
+        }
+
+        .hero::after {
+            content: "🍃";
+            font-size: 4rem;
+            position: absolute;
+            right: 6%;
+            bottom: 15%;
+            opacity: 0.2;
+            pointer-events: none;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.2rem;
+            font-weight: 600;
+            color: #1b4d2e;
+            letter-spacing: -0.01em;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 8px rgba(50, 80, 30, 0.1);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            max-width: 700px;
+            margin: 0 auto;
+            color: #2a5436;
+            background: rgba(255, 255, 245, 0.7);
+            backdrop-filter: blur(4px);
+            padding: 0.6rem 1.4rem;
+            border-radius: 60px;
+            display: inline-block;
+        }
+
+        /* navigation dots (smooth scroll) */
+        .nav-mini {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            background: #fff8ed;
+            padding: 0.9rem 1rem;
+            flex-wrap: wrap;
+            border-bottom: 1px solid #ddebe0;
+        }
+
+        .nav-mini a {
+            text-decoration: none;
+            font-weight: 600;
+            color: #2c6e49;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            transition: all 0.2s ease;
+            background: transparent;
+        }
+
+        .nav-mini a:hover {
+            background: #2c7a4a20;
+            color: #1e4a2f;
+            transform: translateY(-2px);
+        }
+
+        /* main content container */
+        .container {
+            padding: 2.5rem 2rem;
+        }
+
+        /* sections styling */
+        .section-card {
+            background: #ffffff;
+            border-radius: 2rem;
+            margin-bottom: 3rem;
+            padding: 2rem 2rem;
+            box-shadow: 0 8px 20px rgba(0, 20, 0, 0.05);
+            transition: all 0.3s;
+            border: 1px solid #e2f0e2;
+        }
+
+        .section-card:hover {
+            box-shadow: 0 15px 30px rgba(55, 95, 35, 0.1);
+            transform: translateY(-3px);
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: #1f5437;
+            margin-bottom: 1rem;
+            display: inline-block;
+            border-left: 7px solid #4cae6c;
+            padding-left: 1rem;
+        }
+
+        .subhead {
+            font-size: 1rem;
+            color: #4a6741;
+            margin-bottom: 2rem;
+            font-weight: 400;
+            letter-spacing: 0.3px;
+        }
+
+        .grid-2col {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        .info-box {
+            flex: 1;
+            min-width: 240px;
+            background: #fefdf7;
+            padding: 1.4rem 1.6rem;
+            border-radius: 1.5rem;
+            border-left: 4px solid #5b8c5a;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+            transition: 0.2s;
+        }
+
+        .info-box h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #2b6e42;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .info-box p {
+            color: #2e3e2b;
+        }
+
+        /* stats / fun facts row */
+        .stats-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.8rem;
+            justify-content: space-between;
+            margin: 2rem 0 1rem;
+        }
+
+        .stat-item {
+            background: #eef6ea;
+            padding: 1.2rem 1rem;
+            border-radius: 2rem;
+            flex: 1;
+            text-align: center;
+            min-width: 140px;
+            box-shadow: inset 0 0 0 1px #d9e8d4, 0 4px 8px rgba(0,0,0,0.02);
+        }
+
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #1e6b3b;
+            line-height: 1.2;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 500;
+            color: #457a4a;
+        }
+
+        /* gallery / eco actions */
+        .action-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1.2rem;
+        }
+
+        .action-badge {
+            background: #e6f0e4;
+            padding: 0.7rem 1.2rem;
+            border-radius: 60px;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.1s linear;
+            border: 1px solid #cde2cb;
+        }
+
+        .action-badge:hover {
+            background: #d0e6ca;
+            transform: scale(0.98);
+        }
+
+        /* quote block */
+        .quote-block {
+            background: #eef2ea;
+            border-radius: 2rem;
+            padding: 2rem 2rem;
+            text-align: center;
+            font-style: italic;
+            font-size: 1.3rem;
+            font-weight: 450;
+            color: #2c4d2a;
+            border-left: 8px solid #548b4e;
+            margin: 2rem 0 0;
+        }
+
+        .quote-author {
+            margin-top: 0.8rem;
+            font-weight: 600;
+            font-style: normal;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+
+        /* footer */
+        .footer {
+            background: #1f3b2c;
+            color: #cfecd0;
+            padding: 2rem 2rem;
+            text-align: center;
+            font-size: 0.9rem;
+            border-top: 4px solid #6fa96f;
+        }
+
+        .footer a {
+            color: #c6f7c2;
+            text-decoration: none;
+            border-bottom: 1px dotted;
+        }
+
+        .footer a:hover {
+            color: #f3ffdb;
+        }
+
+        /* responsive touches */
+        @media (max-width: 700px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .container {
+                padding: 1.5rem;
+            }
+            .section-card {
+                padding: 1.2rem;
+            }
+            h2 {
+                font-size: 1.6rem;
+            }
+        }
+        button {
+            background: none;
+            border: none;
+        }
+        .highlight-green {
+            background: linear-gradient(120deg, #dff0da 0%, #dff0da 40%, transparent 60%);
+            padding: 0 0.2rem;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+<div class="wrapper">
+    <div class="hero">
+        <h1>🌍 Preserving Our Shared Home</h1>
+        <p>Small steps, big impact — explore the environment & act for nature</p>
+    </div>
+    <div class="nav-mini">
+        <a href="#why-matters">🌿 Why it matters</a>
+        <a href="#challenges">⚠️ Challenges</a>
+        <a href="#actions">💚 Take action</a>
+        <a href="#facts">📊 Quick facts</a>
+    </div>
+
+    <div class="container">
+        <!-- section 1: importance of environment -->
+        <div id="why-matters" class="section-card">
+            <h2>🌱 The environment: our life-support system</h2>
+            <div class="subhead">Air, water, soil, biodiversity — everything is connected</div>
+            <div class="grid-2col">
+                <div class="info-box">
+                    <h3>💨 Clean air & climate</h3>
+                    <p>Forests and oceans act as carbon sinks, regulating global temperature. Every breath we take relies on healthy ecosystems. Over 80% of the world's population breathes polluted air — protecting the environment is a public health priority.</p>
+                </div>
+                <div class="info-box">
+                    <h3>💧 Water cycles & life</h3>
+                    <p>Freshwater ecosystems cover less than 1% of Earth’s surface yet host 10% of known species. Wetlands filter pollution, prevent floods, and recharge groundwater — natural infrastructure we cannot afford to lose.</p>
+                </div>
+                <div class="info-box">
+                    <h3>🐝 Biodiversity backbone</h3>
+                    <p>Pollinators like bees and butterflies contribute to 75% of global food crops. Each extinction destabilizes the web of life. Protecting habitats means protecting our own future.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- section 2: modern challenges -->
+        <div id="challenges" class="section-card">
+            <h2>⚠️ Pressing environmental threats</h2>
+            <div class="subhead">Understanding the crisis to ignite change</div>
+            <div class="stats-row">
+                <div class="stat-item">
+                    <div class="stat-number">+1.2°C</div>
+                    <div class="stat-label">Global warming since pre-industrial</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">10M+</div>
+                    <div class="stat-label">hectares of forest lost yearly</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">8M tons</div>
+                    <div class="stat-label">plastic enter oceans annually</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">1M species</div>
+                    <div class="stat-label">threatened with extinction</div>
+                </div>
+            </div>
+            <div class="grid-2col" style="margin-top: 1rem;">
+                <div class="info-box">
+                    <h3>🔥 Climate Emergency</h3>
+                    <p>Extreme weather events — wildfires, floods, heatwaves — are becoming more frequent and intense. Rising sea levels threaten coastal communities and vital ecosystems like mangroves.</p>
+                </div>
+                <div class="info-box">
+                    <h3>♻️ Pollution & waste crisis</h3>
+                    <p>From microplastics in Arctic ice to chemical runoff causing dead zones in the ocean, our production and consumption patterns are poisoning the planet at an unprecedented scale.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- section 3: actionable solutions & everyday eco-actions -->
+        <div id="actions" class="section-card">
+            <h2>💚 Everyday actions for a greener future</h2>
+            <div class="subhead">Small shifts, when multiplied by millions, transform the world</div>
+            <div class="action-list">
+                <span class="action-badge">🚲 Cycle or use public transport</span>
+                <span class="action-badge">💡 Switch to LED & energy-efficient appliances</span>
+                <span class="action-badge">🥗 Reduce meat & food waste</span>
+                <span class="action-badge">🛍️ Say no to single-use plastics</span>
+                <span class="action-badge">🌳 Plant native trees or join a restoration group</span>
+                <span class="action-badge">💧 Save water – fix leaks, collect rainwater</span>
+                <span class="action-badge">♻️ Compost organic waste</span>
+                <span class="action-badge">🔌 Unplug electronics when not in use</span>
+            </div>
+            <div class="quote-block">
+                “The environment is where we all meet; where we all have a mutual interest. It is the one thing all of us share.”
+                <div class="quote-author">— Lady Bird Johnson</div>
+            </div>
+            <div style="margin-top: 2rem; background:#f9fbf6; border-radius: 1.5rem; padding: 1rem 1.5rem;">
+                <h3 style="display: flex; align-items: center; gap: 0.5rem;">📢 <span>Join the movement</span></h3>
+                <p style="margin-top: 0.3rem;">Support reforestation projects, advocate for renewable energy, reduce your carbon footprint. Collective action and policy change go hand-in-hand. Remember: <strong class="highlight-green">there is no Planet B</strong>.</p>
+            </div>
+        </div>
+
+        <!-- section 4: more facts + climate hope (interactive/collapsible not needed but fresh) -->
+        <div id="facts" class="section-card">
+            <h2>📊 Nature by numbers & hope in action</h2>
+            <div class="subhead">Inspiring progress from around the globe</div>
+            <div class="grid-2col">
+                <div class="info-box">
+                    <h3>🌎 Renewable energy boom</h3>
+                    <p>In 2023, renewables accounted for over 30% of global electricity generation. Solar and wind are now the cheapest sources of new power in most countries — a game changer for climate action.</p>
+                </div>
+                <div class="info-box">
+                    <h3>🪴 Rewilding success</h3>
+                    <p>From the comeback of the European bison to gorilla populations in the Virungas, dedicated conservation efforts prove that nature can heal when given a chance. Protected areas now cover nearly 17% of land and 8% of oceans.</p>
+                </div>
+                <div class="info-box">
+                    <h3>🚮 Plastic bans & circular economy</h3>
+                    <p>Over 120 countries have introduced regulations on single-use plastics. Innovation in biodegradable materials and refill systems is accelerating worldwide. Your choices as a consumer drive this shift.</p>
+                </div>
+            </div>
+            <div style="margin-top: 1.8rem; background: linear-gradient(110deg, #ddecd8, #f1f9ec); border-radius: 1.8rem; padding: 1.3rem 2rem;">
+                <p style="font-weight: 500; font-size: 1.05rem;">🌿 <strong>Did you know?</strong> Restoring just 15% of converted lands in priority areas could avoid 60% of expected species extinctions while sequestering 300 gigatons of CO₂. Nature is our strongest ally.</p>
+            </div>
+        </div>
+
+        <!-- additional interactive: simple pledge reminder (low footprint) -->
+        <div class="section-card" style="background: #f4faf0;">
+            <h2>✍️ Pledge for tomorrow</h2>
+            <div class="subhead">Commit to one eco-action today — it's a ripple effect</div>
+            <div style="display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between;">
+                <div style="flex: 2; min-width: 180px;">
+                    <label for="ecoPledge" style="font-weight: 600; color: #2f6b42;">Your personal promise:</label>
+                    <input type="text" id="ecoPledge" placeholder="e.g., I will carry a reusable bottle" style="width: 100%; padding: 0.8rem; margin: 0.5rem 0; border-radius: 80px; border: 1px solid #bdd8b2; background: white; font-family: inherit;">
+                </div>
+                <div style="flex: 1;">
+                    <button id="pledgeBtn" style="background: #2c7a4a; color: white; padding: 0.7rem 1.5rem; border-radius: 60px; font-weight: bold; font-size: 1rem; cursor: pointer; transition: all 0.2s; box-shadow: 0 2px 6px rgba(0,0,0,0.1);">🌱 Take the pledge</button>
+                </div>
+            </div>
+            <div id="pledgeMessage" style="margin-top: 1rem; font-size: 0.9rem; color: #1d6e3b; font-style: italic;"></div>
+            <p style="margin-top: 1.2rem; font-size: 0.85rem; color: #456b46;">Together we reduce, reuse, restore — be the change our planet needs.</p>
+        </div>
+    </div>
+
+    <div class="footer">
+        🌿 <strong>Harmony with Nature</strong> — Every action echoes. <br>
+        Educate | Advocate | Act | #ForNature <br>
+        © 2025 · inspired by real environmental science & collective hope
+    </div>
+</div>
+
+<!-- simple pledge interaction -->
+<script>
+    (function() {
+        const pledgeBtn = document.getElementById('pledgeBtn');
+        const pledgeInput = document.getElementById('ecoPledge');
+        const messageDiv = document.getElementById('pledgeMessage');
+
+        function updatePledgeMessage(pledgeText) {
+            if (pledgeText.trim() === "") {
+                messageDiv.innerHTML = "🌿 Even a small pledge matters! Write something like 'I will plant a tree this month' ✨";
+                return;
+            }
+            const sanitized = pledgeText.substring(0, 140);
+            messageDiv.innerHTML = `🌎 Thank you for your commitment: <strong>“${sanitized}”</strong>. Your action inspires a greener tomorrow! 🙌 Share your pledge with friends.`;
+            // optional: store in localStorage as a tiny memory
+            localStorage.setItem('ecoPledge', sanitized);
+        }
+
+        // load previous pledge if exists
+        const savedPledge = localStorage.getItem('ecoPledge');
+        if (savedPledge && pledgeInput) {
+            pledgeInput.value = savedPledge;
+            updatePledgeMessage(savedPledge);
+        }
+
+        pledgeBtn.addEventListener('click', () => {
+            const pledgeValue = pledgeInput.value;
+            updatePledgeMessage(pledgeValue);
+            // small animation / feedback
+            pledgeBtn.style.transform = "scale(0.97)";
+            setTimeout(() => { pledgeBtn.style.transform = "scale(1)"; }, 150);
+        });
+
+        pledgeInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                pledgeBtn.click();
+            }
+        });
+    })();
+</script>
+</body>
+</html>
